@@ -10,7 +10,7 @@
 
 ## Handoff
 
-**Status:** Design + Tasks escritos (design.md, tasks.md) — aguardando aprovação do usuário para Execute. Serial do inversor identificado na etiqueta: SH3ES250P21562 (prefixo SH3ES = SOFAR, provável G3 monofásico; família confirmada no primeiro contato real). Serial do DATALOGGER ainda desconhecido — será obtido via discovery UDP amanhã com sol.
+**Status:** Feature `realtime-dashboard` COMPLETA — T1–T11 implementados (commits fa33e26..6302de1), 54 testes verdes, Verifier PASS (validation.md, sensor 3/3 mutantes mortos). Serial do inversor: SH3ES250P21562 (provável G3). Serial do datalogger: será auto-descoberto pelo `run.py` via UDP.
 
 **Feature ativa:** `realtime-dashboard` (`.specs/features/realtime-dashboard/spec.md`)
 
@@ -19,9 +19,7 @@
 - Datalogger NÃO encontrado no scan às 18:33 (noite — inversor desligado). Repetir descoberta com sol.
 - 192.168.1.22 = provavelmente celular (MAC randomizado ee-51-32-36-5f-45), não é o logger.
 
-**Pendências do usuário:**
-1. Confirmar o spec
-2. Fornecer o serial do datalogger (etiqueta do stick LSW-3 ou app Solarman) — necessário para o protocolo V5
-3. Modelo exato do inversor (opcional; ajuda a escolher o mapa de registradores)
-
-**Próximo passo:** Após confirmação → Design (arquitetura coletor/API/dashboard) → Tasks → Execute. Teste de conexão real só com sol (manhã).
+**Próximo passo (amanhã, com sol):**
+1. `python run.py` — o discovery acha IP+serial do logger e salva no config.json
+2. Verificar ao vivo se os valores do mapa G3 batem com o app Solarman (potência, kWh dia/total); se vierem zerados/absurdos, trocar `register_map` para `"g2"` no config.json
+3. Notas não-bloqueantes do Verifier: P1-AC2 (latência 5s provada estruturalmente, não numericamente) e P2-AC1 (sem round-trip de pv1/pv2 não-nulos no SQLite) — lições L-001/L-002 registradas

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "promote_threshold": 2,
+  "window_days": 45,
+  "quarantine_threshold": 2,
+  "next_id": 3,
+  "lessons": [
+    {
+      "id": "L-001",
+      "key": "spec_precision_gap::latency acs within ns need a spec defined measurable proxy e g broadcast happens in the same cycle declared in the spec not invented at test time",
+      "text": "Latency ACs (\"within Ns\") need a spec-defined measurable proxy (e.g., broadcast happens in the same cycle) declared in the spec, not invented at test time.",
+      "signal": "spec_precision_gap",
+      "scope": "spec",
+      "status": "candidate",
+      "features": [
+        "realtime-dashboard"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "P1-AC2 validation.md (spec)"
+      ],
+      "created": "2026-07-07T22:49:35Z",
+      "last_seen": "2026-07-07T22:49:35Z"
+    },
+    {
+      "id": "L-002",
+      "key": "spec_precision_gap::when an ac enumerates persisted fields add a round trip test asserting each named field with a non null value not only the none case",
+      "text": "When an AC enumerates persisted fields, add a round-trip test asserting each named field with a non-null value, not only the None case.",
+      "signal": "spec_precision_gap",
+      "scope": "tests",
+      "status": "candidate",
+      "features": [
+        "realtime-dashboard"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "P2-AC1 tests/test_storage.py (tests)"
+      ],
+      "created": "2026-07-07T22:49:35Z",
+      "last_seen": "2026-07-07T22:49:35Z"
+    }
+  ]
+}

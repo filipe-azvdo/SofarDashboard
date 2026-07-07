@@ -99,18 +99,18 @@ O usuário tem um inversor solar SOFAR com datalogger WiFi (LSW-3 ou similar) co
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| DASH-01 | P1: leitura + exibição tempo real | Design | Pending |
-| DASH-02 | P1: atualização automática (WebSocket/poll) | Design | Pending |
-| DASH-03 | P1: estado Offline (noite) | Design | Pending |
-| DASH-04 | P1: retomada automática de manhã | Design | Pending |
-| DASH-05 | P2: persistência SQLite | Design | Pending |
-| DASH-06 | P2: gráfico do dia | Design | Pending |
-| DASH-07 | P2: resiliência a reinício | Design | Pending |
-| DASH-08 | P3: navegação dias anteriores | - | Pending |
-| DASH-09 | P3: visão mensal kWh/dia | - | Pending |
-| DASH-10 | Edge: descarte de leituras inválidas | Design | Pending |
+| DASH-01 | P1: leitura + exibição tempo real | Done | Verified |
+| DASH-02 | P1: atualização automática (WebSocket/poll) | Done | Verified |
+| DASH-03 | P1: estado Offline (noite) | Done | Verified |
+| DASH-04 | P1: retomada automática de manhã | Done | Verified |
+| DASH-05 | P2: persistência SQLite | Done | Verified |
+| DASH-06 | P2: gráfico do dia | Done | Verified |
+| DASH-07 | P2: resiliência a reinício | Done | Verified |
+| DASH-08 | P3: navegação dias anteriores | Done | Verified |
+| DASH-09 | P3: visão mensal kWh/dia | Done | Verified |
+| DASH-10 | Edge: descarte de leituras inválidas | Done | Verified |
 
-**Coverage:** 10 total, 0 mapped to tasks, 10 unmapped ⚠️
+**Coverage:** 10 total, 10 mapped to tasks, 0 unmapped — Verifier PASS 2026-07-07 (validation.md). Pendente: verificação ao vivo dos registradores com o inversor ligado (dia).
 
 ---
 
