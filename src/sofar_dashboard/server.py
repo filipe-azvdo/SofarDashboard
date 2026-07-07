@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from dataclasses import asdict
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
 
 from .collector import Collector
@@ -85,6 +85,19 @@ def create_app(cfg: Config, storage: Storage | None = None,
             "month": ym,
             "days": [{"date": d, "kwh": kwh} for d, kwh in storage.daily_totals(ym)],
         }
+
+    @app.websocket("/ws/live")
+    async def ws_live(ws: WebSocket):
+        await ws.accept()
+        hub.clients.add(ws)
+        try:
+            await ws.send_json(collector.payload())
+            while True:
+                await ws.receive_text()  # keepalive; client messages ignored
+        except WebSocketDisconnect:
+            pass
+        finally:
+            hub.clients.discard(ws)
 
     if WEB_DIR.is_dir():
         app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")

@@ -107,3 +107,37 @@ def test_months_invalid_format_is_400(tmp_path):
     app, _ = make_app(tmp_path)
     with TestClient(app) as client:
         assert client.get("/api/months/julho").status_code == 400
+
+
+def test_ws_sends_current_payload_on_connect(tmp_path):
+    app, storage = make_app(tmp_path)
+    with TestClient(app) as client:
+        with client.websocket_connect("/ws/live") as ws:
+            first = ws.receive_json()
+    assert first["state"] == "waiting"
+    assert first["reading"] is None
+
+
+def test_ws_receives_hub_broadcast(tmp_path):
+    """DASH-02: a new reading reaches connected clients without page reload."""
+    app, storage = make_app(tmp_path)
+    with TestClient(app) as client:
+        with client.websocket_connect("/ws/live") as ws:
+            ws.receive_json()  # initial payload
+            payload = {"state": "online",
+                       "reading": {"power_w": 3210.0}, "last_ok_ts": "x"}
+            client.portal.call(app.state.hub.broadcast, payload)
+            msg = ws.receive_json()
+    assert msg["state"] == "online"
+    assert msg["reading"]["power_w"] == 3210.0
+
+
+def test_ws_disconnect_does_not_break_hub(tmp_path):
+    app, _ = make_app(tmp_path)
+    with TestClient(app) as client:
+        with client.websocket_connect("/ws/live") as ws:
+            ws.receive_json()
+        # client gone: broadcast must not raise and must prune the socket
+        client.portal.call(app.state.hub.broadcast, {"state": "online"})
+        client.portal.call(app.state.hub.broadcast, {"state": "online"})
+    assert app.state.hub.clients == set()
