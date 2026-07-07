@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOFAR Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="viz-root">
+    <header>
+      <h1>Geração solar</h1>
+      <div id="status-pill" class="pill waiting">
+        <span class="dot"></span>
+        <span id="status-text">aguardando primeira leitura…</span>
+      </div>
+    </header>
+
+    <p id="config-error" class="config-error" hidden></p>
+
+    <section class="tiles">
+      <div class="tile hero">
+        <span class="label">Potência agora</span>
+        <span class="value" id="tile-power">—</span>
+        <span class="unit">W</span>
+      </div>
+      <div class="tile">
+        <span class="label">Energia hoje</span>
+        <span class="value" id="tile-today">—</span>
+        <span class="unit">kWh</span>
+      </div>
+      <div class="tile">
+        <span class="label">Energia total</span>
+        <span class="value" id="tile-total">—</span>
+        <span class="unit">kWh</span>
+      </div>
+      <div class="tile">
+        <span class="label">Temperatura</span>
+        <span class="value" id="tile-temp">—</span>
+        <span class="unit">°C</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 id="day-title">Curva do dia</h2>
+        <nav class="day-nav">
+          <button id="prev-day" title="dia anterior">‹</button>
+          <button id="today" title="hoje">hoje</button>
+          <button id="next-day" title="próximo dia">›</button>
+        </nav>
+      </div>
+      <div class="chart-wrap"><canvas id="day-chart"></canvas></div>
+      <p id="day-empty" class="empty" hidden>Sem leituras neste dia.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 id="month-title">Geração por dia</h2>
+      </div>
+      <div class="chart-wrap"><canvas id="month-chart"></canvas></div>
+      <p id="month-empty" class="empty" hidden>Sem dados neste mês.</p>
+    </section>
+
+    <footer>
+      <span id="last-update"></span>
+    </footer>
+  </main>
+
+  <script src="vendor/chart.umd.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
