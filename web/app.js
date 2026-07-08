@@ -57,9 +57,11 @@
       ? "Última leitura bem-sucedida: " + payload.last_ok_ts.replace("T", " ")
       : "";
 
-    // live-refresh today's chart as new readings arrive
+    // live-refresh today's charts as new readings arrive (incl. today's
+    // monthly bar, so it fills in even when the page opened on an empty db)
     if (payload.state === "online" && selectedDay === localISODate(new Date())) {
       loadDay(selectedDay);
+      loadMonth(selectedDay.slice(0, 7));
     }
   }
 
