@@ -20,6 +20,17 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MONTH_RE = re.compile(r"^\d{4}-\d{2}$")
 
 
+class RevalidatingStaticFiles(StaticFiles):
+    """Serve assets with Cache-Control: no-cache so the browser revalidates
+    via ETag on every load — a dashboard update is picked up without a hard
+    refresh, while unchanged files still return a cheap 304."""
+
+    def file_response(self, *args, **kwargs):
+        response = super().file_response(*args, **kwargs)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+
+
 class Hub:
     """Fan-out of collector payloads to connected WebSocket clients (T9)."""
 
@@ -100,6 +111,6 @@ def create_app(cfg: Config, storage: Storage | None = None,
             hub.clients.discard(ws)
 
     if WEB_DIR.is_dir():
-        app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")
+        app.mount("/", RevalidatingStaticFiles(directory=WEB_DIR, html=True), name="web")
 
     return app

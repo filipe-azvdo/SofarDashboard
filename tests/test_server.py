@@ -132,6 +132,15 @@ def test_ws_receives_hub_broadcast(tmp_path):
     assert msg["reading"]["power_w"] == 3210.0
 
 
+def test_static_assets_sent_with_no_cache(tmp_path):
+    """Dashboard updates must be picked up without a hard refresh."""
+    app, _ = make_app(tmp_path)
+    with TestClient(app) as client:
+        resp = client.get("/app.js")
+    assert resp.status_code == 200
+    assert resp.headers.get("cache-control") == "no-cache"
+
+
 def test_ws_disconnect_does_not_break_hub(tmp_path):
     app, _ = make_app(tmp_path)
     with TestClient(app) as client:
