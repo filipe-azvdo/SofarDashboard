@@ -19,7 +19,12 @@
 - Datalogger NÃO encontrado no scan às 18:33 (noite — inversor desligado). Repetir descoberta com sol.
 - 192.168.1.22 = provavelmente celular (MAC randomizado ee-51-32-36-5f-45), não é o logger.
 
-**Próximo passo (amanhã, com sol):**
-1. `python run.py` — o discovery acha IP+serial do logger e salva no config.json
-2. Verificar ao vivo se os valores do mapa G3 batem com o app Solarman (potência, kWh dia/total); se vierem zerados/absurdos, trocar `register_map` para `"g2"` no config.json
-3. Notas não-bloqueantes do Verifier: P1-AC2 (latência 5s provada estruturalmente, não numericamente) e P2-AC1 (sem round-trip de pv1/pv2 não-nulos no SQLite) — lições L-001/L-002 registradas
+**Validação AO VIVO (2026-07-08, manhã):** ✅ Conexão real confirmada.
+- Datalogger descoberto: IP 192.168.1.24, serial 2740839595 (salvo em config.json, fora do git)
+- Mapa G3 CORRETO — valores batem: rede BR 60Hz/233V, state=2 (generating), balanço DC→AC coerente, energy_total 10459 kWh. Não precisou de G2.
+- Coleta ao vivo funcionando: estado online, leituras gravando a cada 10s, dashboard atualizando via WebSocket.
+- Dois bugs achados e corrigidos no teste real: (a) gráfico mensal não atualizava ao vivo se a página abrisse com banco vazio [commit 2f49165]; (b) StaticFiles sem revalidação servia JS/CSS velho após update [commit a23165d]. 55 testes verdes.
+
+**Notas não-bloqueantes do Verifier:** P1-AC2 (latência 5s provada estruturalmente) e P2-AC1 (sem round-trip de pv1/pv2 não-nulos no SQLite) — lições L-001/L-002 registradas.
+
+**Estado:** feature entregue e validada em hardware real. Nada pendente.
